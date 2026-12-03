@@ -1,0 +1,31 @@
+{
+    "name": "despacho/despacho-php",
+    "description": "SDK PHP oficial do Despacho, a API brasileira de e-mail transacional.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["despacho", "email", "e-mail", "transacional", "transactional", "api", "sdk", "webhook", "laravel"],
+    "require": {
+        "php": ">=8.1",
+        "ext-curl": "*",
+        "ext-json": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Despacho\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Despacho\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
