@@ -19,11 +19,10 @@ use Despacho\Resources\Webhooks;
  */
 final class Despacho
 {
-    public const VERSION = '0.1.0';
+    public const VERSION = '0.1.1';
 
     /**
-     * Default API address. The brand and the domain are still provisional: this constant is
-     * the single place where the address lives, and the `base_url` option overrides it.
+     * Default API address. The `base_url` option overrides it.
      */
     public const DEFAULT_BASE_URL = 'https://api.despacho.dev.br/v1';
 

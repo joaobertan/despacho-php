@@ -3,6 +3,11 @@
     "description": "SDK PHP oficial do Despacho, a API brasileira de e-mail transacional.",
     "type": "library",
     "license": "MIT",
+    "homepage": "https://despacho.dev.br/docs/sdks",
+    "support": {
+        "email": "suporte@despacho.dev.br",
+        "docs": "https://despacho.dev.br/docs/sdks"
+    },
     "keywords": ["despacho", "email", "e-mail", "transacional", "transactional", "api", "sdk", "webhook", "laravel"],
     "require": {
         "php": ">=8.1",

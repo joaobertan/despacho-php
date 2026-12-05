@@ -1,4 +1,4 @@
-# Despacho — SDK PHP
+# SDK PHP do Despacho
 
 SDK oficial em PHP para a API do Despacho, o serviço brasileiro de e-mail transacional.
 
@@ -23,7 +23,7 @@ SDK oficial em PHP para a API do Despacho, o serviço brasileiro de e-mail trans
 - [Laravel](#laravel)
 - [Testes na sua aplicação](#testes-na-sua-aplicação)
 - [Desenvolvimento do SDK](#desenvolvimento-do-sdk)
-- [Publicação](#publicação)
+- [Suporte e versões](#suporte-e-versões)
 
 ## Instalação
 
@@ -41,7 +41,7 @@ require __DIR__ . '/vendor/autoload.php';
 $despacho = new \Despacho\Despacho(getenv('DESPACHO_API_KEY'));
 
 $email = $despacho->emails->send([
-    'from' => 'Zarpa <no-reply@zarpa.app>',
+    'from' => 'Sua Empresa <no-reply@suaempresa.com.br>',
     'to' => ['joao@exemplo.com.br'],
     'subject' => 'Confirme seu cadastro',
     'html' => '<p>Seu código é <b>482913</b></p>',
@@ -83,11 +83,11 @@ $despacho = new \Despacho\Despacho('dp_live_...', [
 
 ```php
 $email = $despacho->emails->send([
-    'from' => 'Zarpa <no-reply@zarpa.app>',
+    'from' => 'Sua Empresa <no-reply@suaempresa.com.br>',
     'to' => ['joao@exemplo.com.br'],          // string ou lista; até 50 somando to, cc e bcc
     'cc' => ['financeiro@exemplo.com.br'],
     'bcc' => [],
-    'reply_to' => 'suporte@zarpa.app',
+    'reply_to' => 'suporte@suaempresa.com.br',
     'subject' => 'Sua nota fiscal',
     'html' => '<p>Segue a nota em anexo.</p>',
     'text' => 'Segue a nota em anexo.',       // opcional: se vier só html, o texto é gerado
@@ -123,7 +123,7 @@ $email['events'];     // linha do tempo de eventos
 $page = $despacho->emails->list([
     'status' => 'bounced',
     'to' => 'joao@exemplo.com.br',         // busca parcial
-    'from' => 'no-reply@zarpa.app',
+    'from' => 'no-reply@suaempresa.com.br',
     'tag' => 'tipo:otp',                   // "chave:valor" ou só "chave"
     'after' => '2026-12-01T00:00:00-03:00', // ISO 8601 ou um DateTimeInterface
     'before' => new DateTimeImmutable('now'),
@@ -144,7 +144,7 @@ if ($page['next_cursor'] !== null) {
 
 ```php
 // Adiciona o domínio e devolve os registros DNS a criar.
-$domain = $despacho->domains->create(['domain' => 'zarpa.app']);
+$domain = $despacho->domains->create(['domain' => 'suaempresa.com.br']);
 // Opcional: 'mail_from_subdomain' => 'envio'
 
 foreach ($domain['records'] as $record) {
@@ -431,9 +431,9 @@ class SendWelcomeEmail implements ShouldQueue
     public function handle(Despacho $despacho): void
     {
         $despacho->emails->send([
-            'from' => 'Zarpa <no-reply@zarpa.app>',
+            'from' => 'Sua Empresa <no-reply@suaempresa.com.br>',
             'to' => [$this->user->email],
-            'subject' => 'Bem-vindo à Zarpa',
+            'subject' => 'Boas-vindas',
             'html' => view('emails.welcome', ['user' => $this->user])->render(),
             'tags' => ['tipo' => 'boas-vindas'],
         ], [
@@ -570,18 +570,10 @@ docker run --rm -u "$(id -u):$(id -g)" -v "$PWD":/app -w /app php:8.3-cli vendor
 Os testes usam um transporte falso e não acessam a rede. O verificador de webhooks é testado contra o vetor
 público da especificação Standard Webhooks.
 
-## Publicação
+## Suporte e versões
 
-O SDK é desenvolvido no repositório principal do serviço e chega ao Packagist por um repositório espelho
-público, que recebe uma cópia desta pasta a cada versão. O espelho não aceita pull requests: relate
-problemas e sugestões em <suporte@despacho.dev.br>.
-
-Para publicar uma versão (ação do dono do projeto, no repositório principal):
-
-1. Atualize `Despacho::VERSION` em `src/Despacho.php` e faça o commit.
-2. Rode `composer validate --strict` e os testes.
-3. Rode `scripts/publica-sdk-php.sh USUARIO/despacho-php`. O roteiro copia a pasta para o espelho, cria a
-   tag `vX.Y.Z` e envia. O Packagist lê as tags; não coloque o campo `version` no `composer.json`.
+O SDK chega ao Packagist por um repositório público que recebe uma cópia do código a cada versão e não
+aceita pull requests: relate problemas e sugestões em <suporte@despacho.dev.br>.
 
 Versionamento semântico: enquanto estiver em `0.x`, mudanças incompatíveis sobem o número do meio.
 
